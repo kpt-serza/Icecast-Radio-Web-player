@@ -1,0 +1,20 @@
+name: Player checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y php-cli
+      - run: bash tests/check.sh
+      - run: |
+          docker compose config --quiet
+          docker compose up -d --build --wait --wait-timeout 180
+          curl --fail http://127.0.0.1:8080/
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/api.php?url=invalid')" = 400
+      - if: always()
+        run: docker compose down

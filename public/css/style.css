@@ -1,0 +1,30 @@
+:root { color-scheme: dark; --accent: #c53b54; font-family: system-ui, sans-serif; background: #121212; color: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; isolation: isolate; }
+#bgCover { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(48px); transform: scale(1.1); opacity: .35; z-index: -2; transition: opacity .3s; }
+.bg-mask { position: fixed; inset: 0; background: linear-gradient(180deg, #12121280, #121212f5); z-index: -1; }
+.main-wrapper { min-height: 100vh; min-height: 100dvh; max-width: 760px; margin: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 28px 20px; text-align: center; gap: 12px; }
+.eyebrow { font-size: .75rem; letter-spacing: .24em; font-weight: 700; color: #e5a0ae; margin: 0; }
+h1 { font-size: 1.15rem; margin: .4rem 0 1rem; }
+.cover-container { width: min(64vw, 260px); }
+#cover_art { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 40px #0009; }
+.info-current-song { width: 100%; min-height: 78px; overflow-wrap: anywhere; }
+#currentSong { font-size: clamp(1.4rem, 5vw, 2rem); margin: 8px 0; }
+#currentArtist { font-size: 1.15rem; color: #d3d3d3; margin: 0; }
+.listeners { margin: 0; color: #bbb; min-height: 1.3em; font-size: .9rem; }
+.player-main { position: relative; display: grid; place-items: center; width: 100px; height: 100px; }
+#playerButton { z-index: 1; width: 64px; height: 64px; border: 2px solid var(--accent); background: var(--accent); color: white; border-radius: 50%; font-size: 1.6rem; cursor: pointer; }
+#playerButton:disabled { opacity: .5; cursor: not-allowed; }
+#playerButton[aria-pressed="true"] { background: #121212; }
+#radio-waves { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
+.player-main.playing #radio-waves { display: block; }
+.wave { fill: none; stroke: var(--accent); stroke-width: 1.8; transform-origin: center; animation: pulse 2s infinite ease-out; }
+.wave:nth-child(2) { animation-delay: .35s; }.wave:nth-child(3) { animation-delay: .7s; }
+@keyframes pulse { from { transform: scale(.65); opacity: .85; } to { transform: scale(1.1); opacity: 0; } }
+#playerStatus { min-height: 1.4em; margin: 0; color: #ddd; font-size: .9rem; }
+.volume-box { width: min(100%, 340px); display: flex; align-items: center; gap: 12px; }
+#volume { min-width: 0; flex: 1; accent-color: var(--accent); }
+#volIndicator { min-width: 50px; font-variant-numeric: tabular-nums; }
+.playlist-link { color: white; background: #ffffff19; border-radius: 24px; padding: 10px 24px; text-decoration: none; margin-top: 8px; }
+:focus-visible { outline: 3px solid #ffc8d3; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
