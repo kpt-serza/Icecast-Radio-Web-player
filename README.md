@@ -73,3 +73,7 @@ The standard checks lint PHP and JS, test parsers, and run a local simulated Ice
 ## License and attribution
 
 No additional open-source license is asserted for the original or modified project. Confirm ownership and third-party rights before distributing or licensing it. Original third-party frontend assets have been excluded from this version.
+
+## Credits & Acknowledgments
+
+This project was inspired by and built upon [kanal77-radio-player](https://github.com/kpt-serza/kanal77-radio-player). The entire codebase was completely reworked and adapted to fit the specific needs of this project. Many thanks!
